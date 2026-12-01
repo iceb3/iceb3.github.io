@@ -1,0 +1,14 @@
+# icebear
+
+> Love snow.
+
+## 其他文章
+
+- [为什么英文里表示“看”和“笑”的单词有那么多？](https://iceb3.github.io/post/wei-shi-me-ying-wen-li-biao-shikanhexiaode-dan-ci-you-na-me-duo/): 英语里看、笑分得细，是因为老外习惯把「方式、情绪、力度」单独做成不同单词；中文更喜欢用副词+动词组合（呆呆地看、偷偷笑）。 一、先说「看」 中文就一个基础字：看，加修饰：盯着看、瞥一眼、瞪、瞄、端详…… 英语直接拆成独立动词，自带画面： look：看（主动去看，强调动作）Look at me see：看见（结果，无意中看到）I see a bird -&hellip;
+- [如鲠在喉#1](https://iceb3.github.io/post/ru-geng-zai-hou1/): 跟团旅游跟不认识的人同桌吃饭，有人吃饭前要拍视频，拍视频的人明确说了 “先不要讲话我拍个视频”，我女友应该是听到了，但还是在旁若无人的说话，我小声提醒 “人家在拍视频，先别说话”，但女友说人家是让他朋友不要讲话，她不是他朋友，为什么不能讲话，饭后散场后还拿这事情和我理论，我认为她不顾及别人感受，没有礼貌，并让她换位思考一下，她说我有病，最后我还是没有说服她，不再要求她认同我，以后都不要再提这件事。这事到底谁有错？如何评价这件事？
+- [iPad作为Windows笔记本副屏](https://iceb3.github.io/post/ipadzuo-wei-windowsbi-ji-ben-fu-ping/): sunshine+moonlight 好东西啊好东西
+- [带鱼屏如何实现分屏显示？](https://iceb3.github.io/post/dai-yu-ping-ru-he-shi-xian-fen-ping-xian-shi/): 要求：两个窗口有各自的任务栏，互不影响，类似双屏的体验，但在一个显示器里实现。 目前没找到合适的方案。退而求其次，拿iPad分屏将就一下。
+- [让结婚飞](https://iceb3.github.io/post/rang-jie-hun-fei/): 我：兄弟，我想和她结婚。 兄弟：不行，这年头结婚不好。 我：我倒觉得结婚挺好的。 兄弟：结婚就是费力不讨好。 我：我是生意人，从来不做费力不讨好的事。 兄弟：结过婚吗？ 我：没有 兄弟：我告诉告诉你！结婚得买辆车，还得首付套房，给丈母娘几十万彩礼，婚后你的工资三七分成。 我：怎么才七成啊？ 兄弟：七成是人家的！能得三成还得看人家的脸色，多数时候&hellip;
+- [致二舅](https://iceb3.github.io/post/zhi-er-jiu/): @衣戈猜想
+- [拖延症](https://iceb3.github.io/post/tuo-yan-zheng/): 讲讲我的拖延症。
+- [Thinkbook 16p](https://iceb3.github.io/post/thinkbook-16p/): 临近618，关注起电子设备了。

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>icebear - 离线</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f9fafb;color:#374151;text-align:center;padding:2rem}
+.container{max-width:400px}
+.icon{font-size:4rem;margin-bottom:1.5rem;opacity:.6}
+h1{font-size:1.5rem;font-weight:600;margin-bottom:.75rem}
+p{color:#6b7280;line-height:1.6;margin-bottom:2rem}
+button{background:#ffffff;color:#fff;border:none;padding:.75rem 2rem;border-radius:2rem;font-size:.9rem;cursor:pointer;transition:opacity .2s}
+button:hover{opacity:.85}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="icon">📡</div>
+<h1>当前无法连接网络</h1>
+<p>请检查你的网络连接后重试。已访问过的页面可能仍然可用。</p>
+<button onclick="location.reload()">重新加载</button>
+</div>
+</body>
+</html>
