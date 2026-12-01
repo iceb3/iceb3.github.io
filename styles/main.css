@@ -1,7 +1,7 @@
 @charset "utf-8";
 
 /* ==========================================================================
-   Amore theme — minimal blog theme for Gridea Pro
+   Amore theme: minimal blog theme for Gridea Pro
    Accent color can be overridden per-site via theme config (accentColor).
    ========================================================================== */
 
@@ -674,52 +674,28 @@ figure { margin: 1.5em 0; }
    Reading progress indicator
    ========================================================================== */
 
-.reading-progress-container {
+/* 顶部细线：轨道通栏，填充条用 scaleX 表示进度（GPU 合成，不触发重排） */
+.reading-progress-bar {
   position: fixed;
-  top: 100px;
-  right: 40px;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 8px 16px;
-  border-radius: 9999px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03), 0 0 0 1px rgba(0, 0, 0, 0.05);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  opacity: 0;
-  transform: translateY(20px);
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 100;
+  background-color: var(--border-color);
   pointer-events: none;
-  font-size: 14px;
-  font-weight: 500;
-  color: #4b5563;
 }
-.reading-progress-container.show {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
+
+.reading-progress-bar__fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-color);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
-.reading-label { color: #6b7280; }
-.reading-value {
-  color: var(--accent-color);
-  font-weight: 700;
-  min-width: 3ch;
-  text-align: right;
-  margin-right: 4px;
-}
-.progress-ring {
-  transform: rotate(-90deg);
-  width: 20px;
-  height: 20px;
-}
-.progress-ring__circle-bg { stroke: #e5e7eb; }
-.progress-ring__circle {
-  stroke: var(--accent-color);
-  transition: stroke-dashoffset 0.1s linear;
-  stroke-linecap: round;
-}
+
+.dark-theme .reading-progress-bar { background-color: var(--dark-border); }
 
 /* ==========================================================================
    Theme toggle buttons (sun / moon)
@@ -749,6 +725,32 @@ figure { margin: 1.5em 0; }
   padding-left: 15px;
   margin-left: -10px;
   color: #333;
+}
+
+/* ==========================================================================
+   Giscus comment system overrides
+   ========================================================================== */
+
+#giscus-container {
+  /* giscus 的 comment card / textarea 会撑满容器并贴到正文内容区边缘，
+     在 body 的 overflow-x:hidden 作用下右侧易产生“被裁掉/显示不全”的观感。
+     因此把评论容器整体缩进 8px，让 iframe 左右都留出呼吸边距，
+     而不是把容器撑到与正文完全等宽。 */
+  width: calc(100% - 16px);
+  max-width: calc(100% - 16px);
+  margin: 1rem auto 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+#giscus-container .giscus,
+#giscus-container iframe,
+#giscus-container .giscus-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  border: 0;
+  display: block;
+  box-sizing: border-box;
 }
 
 #vcomments {
@@ -919,13 +921,6 @@ body.dark-theme {
 body.dark-theme .theme-toggle-sun  { display: none !important; }
 body.dark-theme .theme-toggle-moon { display: inline-block !important; color: #FFD700; }
 
-.dark-theme .reading-progress-container {
-  background-color: rgba(41, 42, 45, 0.85);
-  color: var(--dark-text);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-.dark-theme .reading-label { color: var(--dark-text); }
-
 .dark-theme .comments-header { color: var(--dark-text); border-left-color: var(--dark-text); }
 .dark-theme #vcomments .vwrap { border-color: var(--dark-border); background-color: rgba(255, 255, 255, 0.05); }
 .dark-theme #vcomments .vheader .vinput { color: var(--dark-text); }
@@ -963,12 +958,85 @@ body.dark-theme .theme-toggle-moon { display: inline-block !important; color: #F
 }
 
 /* ==========================================================================
+   Table of Contents (TOC)
+   ========================================================================== */
+
+.post-page { max-width: 1100px; }
+
+.post-layout {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+.mod-post { flex: 1 1 auto; min-width: 0; }
+
+.toc-aside {
+  flex: 0 0 220px;
+  width: 220px;
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  font-size: 0.85rem;
+  /* 目录滚到边缘时不把滚动传递给正文，避免翻页时正文跟着跑 */
+  overscroll-behavior: contain;
+  /* 程序化滚动（scrollTo）与用户滚动手感一致 */
+  scrollbar-width: thin;
+}
+
+.toc-title {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-color);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--border-color);
+}
+
+.toc-list li { margin: 0; }
+
+.toc-link {
+  display: block;
+  padding: 4px 0 4px 12px;
+  margin-left: -2px;
+  color: var(--text-muted);
+  text-decoration: none;
+  line-height: 1.5;
+  border-left: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.toc-link:hover { color: var(--accent-color); }
+
+.toc-h3 { padding-left: 26px; font-size: 0.8rem; }
+
+.toc-link.active {
+  color: var(--accent-color);
+  border-left-color: var(--accent-color);
+  font-weight: 600;
+}
+
+.dark-theme .toc-title { color: var(--dark-text); }
+.dark-theme .toc-list { border-left-color: var(--dark-border); }
+.dark-theme .toc-link { color: var(--dark-muted); }
+
+html { scroll-behavior: smooth; }
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
 @media screen and (max-width: 768px) {
-  .reading-progress-container { display: none !important; }
   #vcomments .vheader .vinput { width: 100%; margin-bottom: 10px; }
+  .post-page { max-width: 860px; }
+  .post-layout { display: block; }
+  .toc-aside { display: none; }
 }
 
 @media screen and (max-width: 479px) {
