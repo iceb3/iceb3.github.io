@@ -1,67 +1,262 @@
-<!DOCTYPE html>
+<!DOCTYPE HTML>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="/styles/main.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/base16/atelier-forest-light.min.css">
-<meta name="theme-color" content="#4270f5">
-<meta name="generator" content="Gridea Pro 1.3.0">
-<title>闪念 - icebear</title>
-<meta name="description" content="Love snow.">
-<meta name="generator" content="Gridea Pro">
-<meta property="og:site_name" content="icebear">
-<meta property="og:type" content="website">
-<meta property="og:title" content="icebear">
-<meta property="og:description" content="Love snow.">
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0, width=device-width" />
+    <meta name="renderer" content="webkit">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
 
+    <meta name="generator" content="Gridea Pro 1.3.0">
+    <title>闪念 | icebear</title>
 
-<link rel="shortcut icon" href="/images/theme/avatar.png">
+    
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#292a2d" media="(prefers-color-scheme: dark)">
 
-<link rel="alternate" type="application/rss+xml" title="icebear - Feed" href="/feed.xml">
-<script>
-  (function () {
-    try {
-      // Mark <html> as i18n-pending BEFORE first paint. CSS hides all
-      // [data-i18n] nodes (visibility:hidden, layout preserved) until
-      // i18n-boot.js finishes translating them, eliminating the language
-      // "flash/jump" on load. Removed by i18n-boot.js after translation.
-      document.documentElement.classList.add('i18n-pending');
-      // Safety net: if i18n-boot.js fails to load/run, reveal content after 3s
-      // so the page is never permanently blank.
-      setTimeout(function () {
-        document.documentElement.classList.remove('i18n-pending');
-      }, 3000);
+    
+    <link rel="shortcut icon" href="/images/theme/avatar.png">
+<link rel="stylesheet" href="/styles/main.min.css">
 
-      // Theme init only. Language defaulting + early i18n translation are now
-      // handled by i18n-boot.js (loaded at end of <body>, before main.js), which
-      // runs synchronously and translates static [data-i18n] nodes before paint.
-      var storageKey = 'chirping-gridea-theme';
-      var theme = localStorage.getItem(storageKey);
-      var mode = 'auto';
-      var resolvedTheme = 'light';
+    
+    <style>:root{--accent-color:#28df99;}</style>
+    
 
-      if (theme === 'dark' || theme === 'light') {
-        resolvedTheme = theme;
-      } else if (mode === 'dark') {
-        resolvedTheme = 'dark';
-      } else if (mode === 'light') {
-        resolvedTheme = 'light';
-      } else if (
-        window.matchMedia &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-      ) {
-        resolvedTheme = 'dark';
-      }
-
-      document.documentElement.setAttribute('data-theme', resolvedTheme);
-    } catch (e) {}
-  })();
+    <script>
+    // 自动为所有 target="_blank" 的链接添加 rel="noopener noreferrer"
+    document.addEventListener('DOMContentLoaded', function() {
+        var links = document.querySelectorAll('a[target="_blank"]');
+        links.forEach(function(link) {
+            var rel = link.getAttribute('rel') || '';
+            if (rel.indexOf('noopener') === -1) {
+                rel += ' noopener';
+            }
+            if (rel.indexOf('noreferrer') === -1) {
+                rel += ' noreferrer';
+            }
+            link.setAttribute('rel', rel.trim());
+        });
+    });
 </script>
 
 
 
+    <script>
+    // declaraction of document.ready() function.
+    (function () {
+        var ie = !!(window.attachEvent && !window.opera);
+        var wk = /webkit\/(\d+)/i.test(navigator.userAgent) && (RegExp.$1 < 525);
+        var fn = [];
+        var run = function () {
+            for (var i = 0; i < fn.length; i++) fn[i]();
+        };
+        var d = document;
+        d.ready = function (f) {
+            if (!ie && !wk && d.addEventListener)
+                return d.addEventListener('DOMContentLoaded', f, false);
+            if (fn.push(f) > 1) return;
+            if (ie)
+                (function () {
+                    try {
+                        d.documentElement.doScroll('left');
+                        run();
+                    } catch (err) {
+                        setTimeout(arguments.callee, 0);
+                    }
+                })();
+            else if (wk)
+                var t = setInterval(function () {
+                    if (/^(loaded|complete)$/.test(d.readyState))
+                        clearInterval(t), run();
+                }, 0);
+        };
+    })();
+
+
+    document.ready(
+        function () {
+            var _Blog = window._Blog || {};
+
+            const getSystemTheme = () => {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    return 'dark';
+                }
+                return 'light';
+            };
+
+            const configDefault = 'auto';
+            const currentTheme = window.localStorage && window.localStorage.getItem('theme');
+            const initialTheme = currentTheme || configDefault || getSystemTheme();
+            const isDark = initialTheme === 'dark';
+
+            const updateButtons = (dark) => {
+                const sunBtn = document.getElementById("theme-toggle-sun");
+                const moonBtn = document.getElementById("theme-toggle-moon");
+                const mobileSunBtn = document.getElementById("mobile-theme-toggle-sun");
+                const mobileMoonBtn = document.getElementById("mobile-theme-toggle-moon");
+
+                if (dark) {
+                    if (sunBtn) sunBtn.style.display = 'none';
+                    if (moonBtn) moonBtn.style.display = 'inline-block';
+                    if (mobileSunBtn) mobileSunBtn.style.display = 'none';
+                    if (mobileMoonBtn) mobileMoonBtn.style.display = 'inline-block';
+                } else {
+                    if (sunBtn) sunBtn.style.display = 'inline-block';
+                    if (moonBtn) moonBtn.style.display = 'none';
+                    if (mobileSunBtn) mobileSunBtn.style.display = 'inline-block';
+                    if (mobileMoonBtn) mobileMoonBtn.style.display = 'none';
+                }
+            };
+
+            const updateThemeColor = (dark) => {
+                const themeColor = dark ? '#292a2d' : '#ffffff';
+                const metaTags = document.querySelectorAll('meta[name="theme-color"]');
+                if (metaTags.length > 0) {
+                    // 保留第一个，移除其他的，避免重复
+                    for (let i = 1; i < metaTags.length; i++) {
+                        metaTags[i].remove();
+                    }
+                    metaTags[0].setAttribute('content', themeColor);
+                    metaTags[0].removeAttribute('media');
+                } else {
+                    const meta = document.createElement('meta');
+                    meta.name = 'theme-color';
+                    meta.content = themeColor;
+                    document.head.appendChild(meta);
+                }
+            };
+
+            const applyTheme = (dark) => {
+                const body = document.getElementsByTagName('body')[0];
+                if (dark) {
+                    body.classList.add('dark-theme');
+                } else {
+                    body.classList.remove('dark-theme');
+                }
+                updateButtons(dark);
+                updateThemeColor(dark);
+            };
+
+            // Initial application
+            applyTheme(isDark);
+            if (!currentTheme) {
+                window.localStorage && window.localStorage.setItem('theme', initialTheme);
+            }
+
+            _Blog.toggleTheme = function () {
+                const toggleFunc = (e) => {
+                    // Prevent bubbling if needed, though buttons are distinct now
+                    if (e) e.stopPropagation();
+
+                    const body = document.getElementsByTagName('body')[0];
+                    const isCurrentlyDark = body.classList.contains('dark-theme');
+
+                    if (isCurrentlyDark) {
+                        body.classList.remove('dark-theme');
+                        updateButtons(false);
+                        window.localStorage && window.localStorage.setItem('theme', 'light');
+                    } else {
+                        body.classList.add('dark-theme');
+                        updateButtons(true);
+                        window.localStorage && window.localStorage.setItem('theme', 'dark');
+                    }
+                };
+
+                const sunBtn = document.getElementById("theme-toggle-sun");
+                const moonBtn = document.getElementById("theme-toggle-moon");
+                const mobileSunBtn = document.getElementById("mobile-theme-toggle-sun");
+                const mobileMoonBtn = document.getElementById("mobile-theme-toggle-moon");
+
+                if (sunBtn) sunBtn.addEventListener('click', toggleFunc);
+                if (moonBtn) moonBtn.addEventListener('click', toggleFunc);
+                if (mobileSunBtn) mobileSunBtn.addEventListener('click', toggleFunc);
+                if (mobileMoonBtn) mobileMoonBtn.addEventListener('click', toggleFunc);
+            };
+            _Blog.toggleTheme();
+
+            if (window.matchMedia && !configDefault) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                    const newTheme = e.matches ? 'dark' : 'light';
+                    applyTheme(e.matches);
+                    window.localStorage && window.localStorage.setItem('theme', newTheme);
+                });
+            }
+        }
+    );
+</script>
+
+<script>
+    // Reading Progress Component
+    document.addEventListener('DOMContentLoaded', () => {
+        const progressValue = document.querySelector('.reading-value');
+        const progressCircle = document.querySelector('.progress-ring__circle');
+        const container = document.querySelector('.reading-progress-container');
+
+        // Exit if elements don't exist (e.g., not on a post page)
+        if (!progressValue || !progressCircle || !container) {
+            return;
+        }
+
+        // SVG Circle setup
+        const radius = progressCircle.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+
+        progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+        progressCircle.style.strokeDashoffset = circumference;
+
+        function setProgress(percent) {
+            const safePercent = Math.min(100, Math.max(0, percent));
+            progressValue.textContent = `${Math.round(safePercent)}%`;
+            const offset = circumference - (safePercent / 100) * circumference;
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        function onScroll() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+            if (scrollHeight <= 0) {
+                setProgress(0);
+                return;
+            }
+
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            setProgress(scrollPercent);
+
+            // Show/Hide logic: Show if scrolled more than 100px
+            if (scrollTop > 100) {
+                container.classList.add('show');
+            } else {
+                container.classList.remove('show');
+            }
+        }
+
+        // Initialize
+        onScroll();
+
+        // Listen for scroll events
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // Recalculate on resize
+        window.addEventListener('resize', onScroll);
+    });
+</script>
+
+
+
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DVJLF5KPFZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DVJLF5KPFZ');
+    </script>
+    
+
+    
 <meta name="description" content="icebear的闪念：17 条随手记下的短想法，最近一条写于 2026-11-11：「拔草大黄靴/马丁靴，以为穿上可以显高显瘦，实际上脚才发现根本不是那么回事，是高…」、「男人供养女人，女人供养资本，资本供养权利 #随想」等">
 <link rel="canonical" href="https://iceb3.github.io/memos/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"icebear","url":"https://iceb3.github.io","description":"Love snow.","potentialAction":{"@type":"SearchAction","query-input":"required name=search_term_string","target":"https://iceb3.github.io/search?q={search_term_string}"}}</script>
@@ -90,960 +285,696 @@
 <meta name="msapplication-TileImage" content="/images/icons/icon-192x192.png">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}</script>
 </head>
-<body
-  data-theme-mode="auto"
-  style="--primary:#4270f5;--sidebar-width:280px;--content-max-width:1250px;"
->
-<a class="skip-link" href="#main" data-i18n="ui.skip">跳到正文</a>
-<aside class="sidebar" id="sidebar">
 
+    <body>
 
+        <script>
+    (function () {
+        const getSystemTheme = () => {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+            return 'light';
+        };
 
+        const configDefault = 'auto';
+        const savedTheme = localStorage.getItem('theme');
+        const theme = savedTheme || configDefault || getSystemTheme();
 
+        if (theme === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
 
-
-
-
-
-
-
-
-<header class="sidebar-header">
-  <a class="avatar-wrap is-loading" href="/">
-    <img class="avatar-img is-loading" src="/images/avatar.png" alt="icebear">
-  </a>
-  <a class="site-title" href="/">icebear</a>
-  
-  <p class="site-bio">Love snow.</p>
-  
-</header>
-
-<nav class="sidebar-nav" aria-label="Main Navigation">
-  <ul class="nav-list">
-    
-      
-      
-      
-      
-      
-      <li>
-        <a class="nav-link" href="/">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span data-i18n="nav.home">首页</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-      <li>
-        <a class="nav-link" href="/post">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg>
-          <span>博客</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-        
-      
-      <li>
-        <a class="nav-link" href="/memos">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v3"/><path d="M15 2v3"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M7 10h10"/><path d="M7 14h10"/><path d="M7 18h6"/></svg>
-          <span data-i18n="nav.notes">闪念</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-      
-      
-      <li>
-        <a class="nav-link" href="/archives/">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="3" y2="21"/><line x1="15" x2="15" y1="3" y2="21"/></svg>
-          <span data-i18n="nav.archives">归档</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-      <li>
-        <a class="nav-link" href="/tags">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
-          <span data-i18n="nav.tags">标签</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-        
-      
-      <li>
-        <a class="nav-link" href="/links">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
-          <span data-i18n="nav.friends">友链</span>
-          
-        </a>
-      </li>
-      
-      
-      
-      
-      
-      <li>
-        <a class="nav-link" href="/post/about">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          <span data-i18n="nav.about">关于</span>
-          
-        </a>
-      </li>
-      
-    
-  </ul>
-</nav>
-
-<footer class="sidebar-bottom">
-  <div class="sidebar-actions">
-    
-    <button class="action-btn theme-toggle-btn" id="sidebar-theme-toggle" type="button" aria-label="Toggle Theme">
-      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-    </button>
-    <span class="sidebar-actions-separator" aria-hidden="true"></span>
-    
-    <div class="social-links">
-      
-      
-      
-      <a class="social-link" href="/feed.xml" target="_blank" rel="noopener" aria-label="Feed">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-      </a>
+        if (!savedTheme) {
+            localStorage.setItem('theme', theme);
+        }
+    })();
+</script>
+<header class="mod-head">
+    <div class="mod-head__left">
+        <div class="mod-head__logo">
+            <a href="/">
+                
+                
+                    <img class="avatar" alt="avatar" src="/images/theme/avatar.png">
+                
+            </a>
+        </div>
     </div>
-  </div>
-</footer>
 
-</aside>
+    <div class="mod-head__right">
+        <span>
+            <button id="theme-toggle-sun" class="tiptap-button theme-toggle-sun" aria-label="Switch to dark mode">
+                <svg width="18" height="18" class="tiptap-button-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z" fill="currentColor"></path>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z" fill="currentColor"></path>
+                    <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z" fill="currentColor"></path>
+                    <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z" fill="currentColor"></path>
+                    <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z" fill="currentColor"></path>
+                    <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z" fill="currentColor"></path>
+                    <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z" fill="currentColor"></path>
+                    <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z" fill="currentColor"></path>
+                    <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z" fill="currentColor"></path>
+                </svg>
+            </button>
+            <button id="theme-toggle-moon" class="tiptap-button theme-toggle-moon" aria-label="Switch to light mode">
+                <svg width="18" height="18" class="tiptap-button-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z" fill="currentColor"></path>
+                    <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z" fill="currentColor"></path>
+                </svg>
+            </button>
+        </span>
+    </div>
+</header>
+<!-- <a href="#" id="back-to-top" style="display: inline;"> ^ </a> -->
 
-<button class="sidebar-mask" id="sidebar-mask" type="button" aria-label="关闭侧栏" data-i18n-aria="ui.closeSidebar"></button>
+            <article class="mod-post mod-post__type-post">
 
-<div class="main-wrapper">
-  <div class="shell">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="mobile-nav-toggle" id="sidebar-toggle" type="button" aria-label="Toggle Sidebar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
-        </button>
-        <a class="topbar-site-title" href="/">icebear</a>
-        <div class="breadcrumbs">
-          <a href="/" data-i18n="nav.home">Home</a><span class="separator">/</span><span class="crumb-current" data-i18n="nav.notes">Notes</span>
-        </div>
-      </div>
+                <header>
+                    <h1 class="mod-post__title">闪念</h1>
+                </header>
 
-      <div class="topbar-right">
-        <button class="topbar-search" id="header-search-trigger" type="button" aria-label="Search" data-i18n-aria="ui.search">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span data-i18n="search.placeholder">搜索站内内容</span>
-          <kbd>/</kbd>
-        </button>
-        <button class="header-action-btn" id="header-lang-btn" type="button" aria-label="Language" data-i18n-aria="ui.language">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
-        </button>
-      </div>
-    </header>
+                <div class="mod-post__entry wzulli">
 
-    
+                    
 
-    <div class="main-container">
-      <div class="main-column">
-        <main id="main" class="content-area">
-          
-<section class="custom-page custom-page-notes">
-  <header class="page-heading">
-    <h1 data-i18n="notes.title">Notes</h1>
-    <p data-i18n="notes.description">记录灵感、片段和不想单独发成长文的小想法。</p>
-  </header>
+                        <!-- 热力图 -->
+                        <div class="heatmap-wrap">
+                            <div id="heatmap-root"></div>
+                            <div class="heatmap-footer">
+                                <span id="heatmap-total"></span>
+                                <div class="heatmap-legend">
+                                    <span>少</span>
+                                    <span class="heatmap-legend-cell" style="background:#ebedf0;"></span>
+                                    <span class="heatmap-legend-cell" style="background:#9be9a8;"></span>
+                                    <span class="heatmap-legend-cell" style="background:#40c463;"></span>
+                                    <span class="heatmap-legend-cell" style="background:#28df99;"></span>
+                                    <span class="heatmap-legend-cell" style="background:#1a9f6b;"></span>
+                                    <span>多</span>
+                                </div>
+                            </div>
+                        </div>
 
-  
-    
-    <section class="memo-heatmap-wrap">
-      <div class="memo-heatmap" id="memo-heatmap-root"></div>
-      <div class="memo-heatmap-footer">
-        <span class="memo-heatmap-total" id="memo-heatmap-total"></span>
-        <div class="memo-heatmap-legend">
-          <span data-i18n="notes.heatmapLess">少</span>
-          <span class="memo-heatmap-legend-cell" data-level="0"></span>
-          <span class="memo-heatmap-legend-cell" data-level="1"></span>
-          <span class="memo-heatmap-legend-cell" data-level="2"></span>
-          <span class="memo-heatmap-legend-cell" data-level="3"></span>
-          <span class="memo-heatmap-legend-cell" data-level="4"></span>
-          <span data-i18n="notes.heatmapMore">多</span>
-        </div>
-      </div>
-    </section>
-    
-
-    <div class="notes-feed memo-timeline">
-      
-      <article class="note-card memo-card" data-created="2026-11-11">
-        <div class="memo-card-content prose"><p>拔草大黄靴/马丁靴，以为穿上可以显高显瘦，实际上脚才发现根本不是那么回事，是高瘦的人穿起来才有显高显瘦，胖子看起来还是又矮又胖，胖子不要想什么穿搭，还是老老实实减肥吧。<br />
+                        <!-- 闪念列表 -->
+                        <div class="memos-list">
+                            
+                                <div class="memo-item "
+                                    data-created="2026-11-11">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>拔草大黄靴/马丁靴，以为穿上可以显高显瘦，实际上脚才发现根本不是那么回事，是高瘦的人穿起来才有显高显瘦，胖子看起来还是又矮又胖，胖子不要想什么穿搭，还是老老实实减肥吧。<br />
 #日常</p>
-</div>
-        <time class="memo-card-date">2026-11-11</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-11-06">
-        <div class="memo-card-content prose"><p>男人供养女人，女人供养资本，资本供养权利<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-11-11</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-11-06">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>男人供养女人，女人供养资本，资本供养权利<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-11-06</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-11-05">
-        <div class="memo-card-content prose"><p>中选大败，美股中资大涨<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-11-06</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-11-05">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>中选大败，美股中资大涨<br />
 #日常</p>
-</div>
-        <time class="memo-card-date">2026-11-05</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-10-22">
-        <div class="memo-card-content prose"><p>我是喝了假酒吗？1&mdash;块就这么没了？<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-11-05</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-10-22">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>我是喝了假酒吗？1&mdash;块就这么没了？<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-10-22</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-10-08">
-        <div class="memo-card-content prose"><p>一辈子都在省着攒着，不论多抠，钱还是没存够，一辈子都在忍着让着趴着，不论多小心，人还是得罪了不少，一辈子都在读着写着悟着，不论多聪明，亏还是没少吃，一辈子都在觉醒中、成熟中、成长中，不论多淡定，遗憾还会有。回头看除了苍老的容颜，渐长的年龄，满腹的心酸，还有什么真正属于自己。所以想开了，什么才是生活？只有自己高兴了才是生活。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-10-22</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-10-08">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>一辈子都在省着攒着，不论多抠，钱还是没存够，一辈子都在忍着让着趴着，不论多小心，人还是得罪了不少，一辈子都在读着写着悟着，不论多聪明，亏还是没少吃，一辈子都在觉醒中、成熟中、成长中，不论多淡定，遗憾还会有。回头看除了苍老的容颜，渐长的年龄，满腹的心酸，还有什么真正属于自己。所以想开了，什么才是生活？只有自己高兴了才是生活。<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-10-08</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-08-13">
-        <div class="memo-card-content prose"><p>____像善良的前男友一样，你抛下他，他还是在等待着你，愿意帮助你，而你还是可以随时抛弃他。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-10-08</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-08-13">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>____像善良的前男友一样，你抛下他，他还是在等待着你，愿意帮助你，而你还是可以随时抛弃他。<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-08-13</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-07-30">
-        <div class="memo-card-content prose"><p>越上网越焦虑，尤其是知乎，一堆拿着高薪还贩卖焦虑的人。刷个der！<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-08-13</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-07-30">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>越上网越焦虑，尤其是知乎，一堆拿着高薪还贩卖焦虑的人。刷个der！<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-07-30</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-07-22">
-        <div class="memo-card-content prose"><p>画图都10年了，连个比例都弄不清楚？真踏马心累<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-07-30</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-07-22">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>画图都10年了，连个比例都弄不清楚？真踏马心累<br />
 #日常</p>
-</div>
-        <time class="memo-card-date">2026-07-22</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-06-26">
-        <div class="memo-card-content prose"><p>我以为涨到头了，结果它还能翻一番；我以为还能涨，结果它狂泻不止！<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-07-22</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-06-26">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>我以为涨到头了，结果它还能翻一番；我以为还能涨，结果它狂泻不止！<br />
 没错，说的就是你，存储和黄金！<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-06-26</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-29">
-        <div class="memo-card-content prose"><p>一上午死磕博客评论模块，各种调试都没用，最后发现解法超简单：直接换主题😂<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-06-26</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-29">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>一上午死磕博客评论模块，各种调试都没用，最后发现解法超简单：直接换主题😂<br />
 #日常</p>
-</div>
-        <time class="memo-card-date">2026-05-29</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-28">
-        <div class="memo-card-content prose"><p>没事看了下GA，居然还有几个访问量，谨言慎行啊谨言慎行。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-29</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-28">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>没事看了下GA，居然还有几个访问量，谨言慎行啊谨言慎行。<br />
 #随想</p>
-</div>
-        <time class="memo-card-date">2026-05-28</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-20">
-        <div class="memo-card-content prose"><p>早上称了下体重，又长回来两斤。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-28</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-20">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>早上称了下体重，又长回来两斤。<br />
 减肥大业任重而道远。<br />
 #日常</p>
-</div>
-        <time class="memo-card-date">2026-05-20</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-19">
-        <div class="memo-card-content prose"><p>开了这个博客。不知道能坚持多久，但至少今天，我开始了。</p>
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-20</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-19">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>开了这个博客。不知道能坚持多久，但至少今天，我开始了。</p>
 <p>#日常 #里程碑</p>
-</div>
-        <time class="memo-card-date">2026-05-19</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-19">
-        <div class="memo-card-content prose"><p>有些话，发朋友圈怕矫情，发微博怕没人看，跟朋友说怕打扰。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 日常</span>
+                                        
+                                            <span class="memo-tag"># 里程碑</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-19</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-19">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>有些话，发朋友圈怕矫情，发微博怕没人看，跟朋友说怕打扰。<br />
 放在自己的博客里刚刚好——说了，但没有打扰任何人。</p>
-</div>
-        <time class="memo-card-date">2026-05-19</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-19">
-        <div class="memo-card-content prose"><p>翻到两年前写的一段话，完全不记得当时为什么写。但那个情绪，隔着屏幕都能感觉到。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-19</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-19">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>翻到两年前写的一段话，完全不记得当时为什么写。但那个情绪，隔着屏幕都能感觉到。<br />
 幸好当时写下来了。不然这段经历就真的不存在了。</p>
 <p>#记忆</p>
-</div>
-        <time class="memo-card-date">2026-05-19</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-19">
-        <div class="memo-card-content prose"><p>今天什么也没写。但打开了编辑器，看了一会儿光标在那里闪。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 记忆</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-19</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-19">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>今天什么也没写。但打开了编辑器，看了一会儿光标在那里闪。<br />
 这也算一种开始吧。</p>
-</div>
-        <time class="memo-card-date">2026-05-19</time>
-      </article>
-      
-      <article class="note-card memo-card" data-created="2026-05-19">
-        <div class="memo-card-content prose"><p>有个事困扰了我好几天，今晚试着写下来，写着写着突然就不纠结了。<br />
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-19</time>
+                                    </div>
+                                </div>
+                            
+                                <div class="memo-item "
+                                    data-created="2026-05-19">
+                                    <div class="memo-body">
+                                        <div class="memo-content">
+                                            <p>有个事困扰了我好几天，今晚试着写下来，写着写着突然就不纠结了。<br />
 文字虽然没给我答案，但这个事情仿佛已经不重要了。</p>
 <p>#随想</p>
-</div>
-        <time class="memo-card-date">2026-05-19</time>
-      </article>
-      
+
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="memo-tags">
+                                        
+                                            <span class="memo-tag"># 随想</span>
+                                        
+                                    </div>
+                                    
+                                    <div class="memo-meta">
+                                        <time>2026-05-19</time>
+                                    </div>
+                                </div>
+                            
+                        </div>
+
+                        <!-- 分页控件 -->
+                        <div class="memo-pagination" id="memo-pagination">
+                            <a href="javascript:void(0);" id="memo-prev-btn" class="disabled" onclick="memoPrevPage()">←
+                                上一页</a>
+                            <span class="memo-page-info" id="memo-page-info"></span>
+                            <a href="javascript:void(0);" id="memo-next-btn" onclick="memoNextPage()">下一页 →</a>
+                        </div>
+
+                        <script>
+                            (function () {
+                                var MEMO_PER_PAGE = 20;
+                                var currentPage = 1;
+                                var items = document.querySelectorAll('.memo-item');
+                                var totalItems = items.length;
+                                var totalPages = Math.ceil(totalItems / MEMO_PER_PAGE);
+
+                                // 初始化内容折叠
+                                items.forEach(function (item) {
+                                    var body = item.querySelector('.memo-body');
+                                    var content = item.querySelector('.memo-content');
+                                    if (content && content.scrollHeight > 160) {
+                                        body.classList.add('collapsed');
+                                        var btn = document.createElement('button');
+                                        btn.className = 'memo-expand-btn';
+                                        btn.style.display = 'inline';
+                                        btn.textContent = '展开全文 ▼';
+                                        btn.onclick = function () {
+                                            if (body.classList.contains('collapsed')) {
+                                                body.style.maxHeight = content.scrollHeight + 'px';
+                                                body.classList.remove('collapsed');
+                                                btn.textContent = '收起 ▲';
+                                            } else {
+                                                body.style.maxHeight = '160px';
+                                                body.classList.add('collapsed');
+                                                btn.textContent = '展开全文 ▼';
+                                            }
+                                        };
+                                        body.parentNode.insertBefore(btn, body.nextSibling);
+                                    }
+                                });
+
+                                // ======= GitHub 风格热力图 =======
+                                var heatmapData = {};
+                                items.forEach(function (item) {
+                                    var d = item.getAttribute('data-created');
+                                    if (d) {
+                                        var dateStr = d.substring(0, 10);
+                                        heatmapData[dateStr] = (heatmapData[dateStr] || 0) + 1;
+                                    }
+                                });
+
+                                var COLORS = ['#ebedf0', '#9be9a8', '#40c463', '#28df99', '#1a9f6b'];
+                                var MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+                                var DAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+                                var today = new Date();
+                                today.setHours(0, 0, 0, 0);
+                                // 找到 ~53 周前的周日作为起点（约一年）
+                                var endDay = today.getDay(); // 0=Sun
+                                var totalDays = 52 * 7 + endDay + 1;
+                                var startDate = new Date(today);
+                                startDate.setDate(startDate.getDate() - totalDays + 1);
+                                // 对齐到周日
+                                startDate.setDate(startDate.getDate() - startDate.getDay());
+
+                                var totalWeeks = Math.ceil(totalDays / 7);
+
+                                // 构建周列数据
+                                var weeks = [];
+                                for (var w = 0; w < totalWeeks; w++) {
+                                    var week = [];
+                                    for (var d = 0; d < 7; d++) {
+                                        var cellDate = new Date(startDate);
+                                        cellDate.setDate(cellDate.getDate() + w * 7 + d);
+                                        var key = cellDate.getFullYear() + '-' + String(cellDate.getMonth() + 1).padStart(2, '0') + '-' + String(cellDate.getDate()).padStart(2, '0');
+                                        var count = heatmapData[key] || 0;
+                                        var level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
+                                        var future = cellDate > today;
+                                        week.push({ date: cellDate, key: key, count: count, level: level, future: future, month: cellDate.getMonth(), dayOfMonth: cellDate.getDate() });
+                                    }
+                                    weeks.push(week);
+                                }
+
+                                // 计算月份标签：在月份的第一个出现的那一周标出
+                                var monthLabels = []; // { weekIndex, label }
+                                var lastMonth = -1;
+                                for (var w = 0; w < weeks.length; w++) {
+                                    // 使用该周的第一天（周日）的月份
+                                    var firstDay = weeks[w][0];
+                                    if (!firstDay.future && firstDay.month !== lastMonth) {
+                                        monthLabels.push({ weekIndex: w, label: MONTHS[firstDay.month] });
+                                        lastMonth = firstDay.month;
+                                    }
+                                }
+
+                                // 构建 HTML 表格
+                                // 添加 min-width 确保不被压缩，允许横向滚动
+                                var html = '<table style="min-width: 600px;">';
+
+                                // 月份行
+                                html += '<tr><td class="heatmap-day-label"></td>';
+                                var monthColIdx = 0;
+                                for (var w = 0; w < totalWeeks; w++) {
+                                    if (monthColIdx < monthLabels.length && monthLabels[monthColIdx].weekIndex === w) {
+                                        // 计算 colspan: 直到下一个月标签或结尾
+                                        var nextIdx = monthColIdx + 1 < monthLabels.length ? monthLabels[monthColIdx + 1].weekIndex : totalWeeks;
+                                        var span = nextIdx - w;
+                                        html += '<td colspan="' + span + '" class="heatmap-month-label">' + monthLabels[monthColIdx].label + '</td>';
+                                        w += span - 1; // 跳过已合并的列
+                                        monthColIdx++;
+                                    } else {
+                                        html += '<td class="heatmap-month-label"></td>';
+                                    }
+                                }
+                                html += '</tr>';
+
+                                // 7 行（周日到周六）
+                                for (var d = 0; d < 7; d++) {
+                                    html += '<tr>';
+                                    html += '<td class="heatmap-day-label">' + DAYS[d] + '</td>';
+                                    for (var w = 0; w < weeks.length; w++) {
+                                        var c = weeks[w][d];
+                                        if (c.future) {
+                                            html += '<td></td>';
+                                        } else {
+                                            html += '<td class="cell" data-level="' + c.level + '" style="background:' + COLORS[c.level] + ';" title="' + c.key + ': ' + c.count + ' 条闪念"></td>';
+                                        }
+                                    }
+                                    html += '</tr>';
+                                }
+
+                                html += '</table>';
+                                var root = document.getElementById('heatmap-root');
+                                root.innerHTML = html;
+                                document.getElementById('heatmap-total').textContent = '过去一年共 ' + totalItems + ' 条闪念';
+
+                                // 自动滚动到最右侧
+                                setTimeout(function () {
+                                    var wrap = document.querySelector('.heatmap-wrap');
+                                    if (wrap) {
+                                        wrap.scrollLeft = wrap.scrollWidth;
+                                    }
+                                }, 100);
+
+                                // ======= 分页 =======
+                                function updatePagination() {
+                                    for (var i = 0; i < items.length; i++) {
+                                        var start = (currentPage - 1) * MEMO_PER_PAGE;
+                                        var end = currentPage * MEMO_PER_PAGE;
+                                        if (i >= start && i < end) {
+                                            items[i].classList.remove('memo-hide');
+                                        } else {
+                                            items[i].classList.add('memo-hide');
+                                        }
+                                    }
+                                    var prevBtn = document.getElementById('memo-prev-btn');
+                                    var nextBtn = document.getElementById('memo-next-btn');
+                                    var pageInfo = document.getElementById('memo-page-info');
+
+                                    prevBtn.className = currentPage <= 1 ? 'disabled' : '';
+                                    nextBtn.className = currentPage >= totalPages ? 'disabled' : '';
+                                    pageInfo.textContent = currentPage + ' / ' + totalPages;
+
+                                    if (totalPages <= 1) {
+                                        document.getElementById('memo-pagination').style.display = 'none';
+                                    }
+                                }
+
+                                window.memoNextPage = function () {
+                                    if (currentPage < totalPages) { currentPage++; updatePagination(); window.scrollTo(0, 0); }
+                                };
+                                window.memoPrevPage = function () {
+                                    if (currentPage > 1) { currentPage--; updatePagination(); window.scrollTo(0, 0); }
+                                };
+
+                                updatePagination();
+                            })();
+                        </script>
+
+                        
+
+                </div>
+
+                
+    
+                                        
+
+            </article>
+
+            <footer id="footer" class="footer">
+    <nav>
+        
+            
+                    <a class="menu-item" href="/">
+                        首页
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/post">
+                        博客
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/memos">
+                        闪念
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/archives">
+                        归档
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/tags">
+                        标签
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/links">
+                        友链
+                    </a>
+                    
+             · 
+                    <a class="menu-item" href="/post/about">
+                        关于
+                    </a>
+                    
+    </nav>
+
+    <div class="Copyright">Copyright &copy; 2026 <a href="https://iceb3.github.io">
+                icebear
+            </a></div>
+
+    <div class="index_footer">
+         ·
+            <a class="rss" href="/feed.xml" target="_blank" rel="noopener noreferrer">
+                <i class="ri-rss-line"></i> RSS
+            </a>
     </div>
-    
-    <div class="memo-load-more-wrap">
-      <button class="memo-load-more-btn" id="memo-load-more" type="button" data-i18n="notes.loadMore">更多</button>
-    </div>
-    
-  
-</section>
-
-        </main>
-        <footer class="site-footer">
-          <div class="footer-inner">
-  <div class="footer-left">
-    
-      © <time id="footer-year"></time>
-      <a href="/" class="footer-author">icebear</a>.
-      <span data-i18n="footer.rights">All rights reserved.</span>
-    
-  </div>
-  
-  <div class="footer-right">
-    
-      
-        <span data-i18n="footer.poweredBy">Powered by</span>
-        <a href="https://www.gridea.pro/" target="_blank" rel="noopener">Gridea Pro</a>.
-      
-      <span data-i18n="footer.theme">Theme</span>
-      <a href="https://github.com/Sunhaha520/Chirpy-Gridea" target="_blank" rel="noopener">Chirpy-Gridea</a>
-    
-  </div>
-</div>
-
-        </footer>
-      </div>
-
-      <aside class="panel-rail" id="panel-rail">
-        
-          <div class="panel-content">
-  <section class="panel-section">
-    <h2 class="panel-section-title" data-i18n="panel.recent">RECENTLY UPDATED</h2>
-    <div class="aside-list" data-recent-list>
-      
-        
-          
-          <a class="aside-item" href="/post/wei-shi-me-ying-wen-li-biao-shikanhexiaode-dan-ci-you-na-me-duo/">
-            <span class="aside-item-text">为什么英文里表示“看”和“笑”的单词有那么多？</span>
-          </a>
-          
-        
-          
-          <a class="aside-item" href="/post/ru-geng-zai-hou1/">
-            <span class="aside-item-text">如鲠在喉#1</span>
-          </a>
-          
-        
-          
-          <a class="aside-item" href="/post/ipadzuo-wei-windowsbi-ji-ben-fu-ping/">
-            <span class="aside-item-text">iPad作为Windows笔记本副屏</span>
-          </a>
-          
-        
-          
-          <a class="aside-item" href="/post/dai-yu-ping-ru-he-shi-xian-fen-ping-xian-shi/">
-            <span class="aside-item-text">带鱼屏如何实现分屏显示？</span>
-          </a>
-          
-        
-          
-          <a class="aside-item" href="/post/hello-gridea-pro/">
-            <span class="aside-item-text">念念不忘，必有回响 —— Gridea Pro，我们回来了</span>
-          </a>
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-          
-        
-      
-    </div>
-  </section>
-
-  <section class="panel-section">
-    <h2 class="panel-section-title" data-i18n="panel.tags">TAGS</h2>
-    <div class="panel-tags">
-      
-        
-          
-          <a class="tag-pill" href="/tag/za-xiang/">#杂想</a>
-          
-        
-          
-          <a class="tag-pill" href="/tag/wang-zhai/">#网摘</a>
-          
-        
-          
-          <a class="tag-pill" href="/tag/ru-geng-zai-hou/">#如鲠在喉</a>
-          
-        
-      
-    </div>
-  </section>
-</div>
-
-        
-      </aside>
-    </div>
-  </div>
-</div>
-
-<button class="back-to-top" id="back-to-top" type="button" aria-label="返回顶部" data-i18n-aria="ui.backToTop">↑</button>
-
-<!-- Search Modal -->
-<div class="search-modal" id="search-modal">
-  <div class="search-modal-content">
-    <div class="search-modal-header">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="search-input" placeholder="搜索站内内容..." aria-label="搜索">
-      <button class="search-modal-close" id="search-close" type="button">Esc</button>
-    </div>
-    <div class="search-modal-results" id="search-results">
-      <div class="search-no-results">输入关键词开始搜索...</div>
-    </div>
-    <div class="search-modal-footer">
-      <div class="search-hints">
-        <span><kbd>↵</kbd> 选择</span>
-        <span><kbd>↑↓</kbd> 切换</span>
-        <span><kbd>Esc</kbd> 关闭</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="search-source" hidden>
-  
-    
-    <article
-      class="search-source-item"
-      data-link="/post/wei-shi-me-ying-wen-li-biao-shikanhexiaode-dan-ci-you-na-me-duo/"
-      data-date="2026-11-06"
-    >
-      <h3 class="search-source-title">为什么英文里表示“看”和“笑”的单词有那么多？</h3>
-      <p class="search-source-abstract">
-        
-          英语里看、笑分得细，是因为老外习惯把「方式、情绪、力度」单独做成不同单词；中文更喜欢用副词+动词组合（呆呆地看、偷偷笑）。
-一、先说「看」
-中文就一个基础字：看，加修饰：盯着看、瞥一眼、瞪、瞄、...
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/ru-geng-zai-hou1/"
-      data-date="2026-09-16"
-    >
-      <h3 class="search-source-title">如鲠在喉#1</h3>
-      <p class="search-source-abstract">
-        
-          跟团旅游跟不认识的人同桌吃饭，有人吃饭前要拍视频，拍视频的人明确说了 “先不要讲话我拍个视频”，我女友应该是听到了，但还是在旁若无人的说话，我小声提醒 “人家在拍视频，先别说话”，但女友说人家是...
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/ipadzuo-wei-windowsbi-ji-ben-fu-ping/"
-      data-date="2026-07-15"
-    >
-      <h3 class="search-source-title">iPad作为Windows笔记本副屏</h3>
-      <p class="search-source-abstract">
-        
-          sunshine+moonlight
-好东西啊好东西
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/dai-yu-ping-ru-he-shi-xian-fen-ping-xian-shi/"
-      data-date="2026-06-11"
-    >
-      <h3 class="search-source-title">带鱼屏如何实现分屏显示？</h3>
-      <p class="search-source-abstract">
-        
-          要求：两个窗口有各自的任务栏，互不影响，类似双屏的体验，但在一个显示器里实现。
-目前没找到合适的方案。退而求其次，拿iPad分屏将就一下。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/hello-gridea-pro/"
-      data-date="2026-05-19"
-    >
-      <h3 class="search-source-title">念念不忘，必有回响 —— Gridea Pro，我们回来了</h3>
-      <p class="search-source-abstract">
-        
-          你好，欢迎来到 Gridea Pro。
-如果你正在读这篇文章，说明你已经迈出了最重要的一步——决定拥有一个属于自己的博客。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/quick-start/"
-      data-date="2026-05-19"
-    >
-      <h3 class="search-source-title">Gridea Pro 完全上手指南 —— 从写作到发布，一篇搞定</h3>
-      <p class="search-source-abstract">
-        
-          这篇指南会带你一步一步熟悉 Gridea Pro 的界面和操作，从写第一篇文章到把博客发布到互联网上。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/why-we-write/"
-      data-date="2026-05-19"
-    >
-      <h3 class="search-source-title">都 2026 年了，我们为什么还要写博客</h3>
-      <p class="search-source-abstract">
-        
-          你有没有过这样的时刻——
-某天深夜，突然想起一个很久没联系的人，想跟他说点什么，却发现你们之间已经隔了太多年的空白，连开口的理由都找不到了。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/indie-blog-is-not-dead/"
-      data-date="2026-05-19"
-    >
-      <h3 class="search-source-title">独立博客没有死，正在死的是平庸的博客</h3>
-      <p class="search-source-abstract">
-        
-          你可能听过很多次这样的说法：“博客已经过时了”、“现在谁还看博客”、“有公众号和小红书就够了”。
-但事实是——2026 年的今天，全球有超过 6 亿个博客，每天产生 750 万篇新文章，77% ...
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/why-i-revived-gridea/"
-      data-date="2026-05-19"
-    >
-      <h3 class="search-source-title">我为什么复活了 Gridea —— 每个想写点什么的人，都值得一个更简单的开始</h3>
-      <p class="search-source-abstract">
-        
-          2022 年 5 月 17 日，Gridea 发布了它的最后一个版本 v0.9.3。
-此后，再也没有更新过。Issues 无人回复，PR 无人合并。一个曾经帮助 28,000 多位用户搭建了自己...
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/rang-jie-hun-fei/"
-      data-date="2022-08-04"
-    >
-      <h3 class="search-source-title">让结婚飞</h3>
-      <p class="search-source-abstract">
-        
-          我：兄弟，我想和她结婚。
-兄弟：不行，这年头结婚不好。
-我：我倒觉得结婚挺好的。
-兄弟：结婚就是费力不讨好。
-我：我是生意人，从来不做费力不讨好的事。
-兄弟：结过婚吗？
-我：没有
-兄弟：我告诉告...
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/zhi-er-jiu/"
-      data-date="2022-07-28"
-    >
-      <h3 class="search-source-title">致二舅</h3>
-      <p class="search-source-abstract">
-        
-          @衣戈猜想
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/tuo-yan-zheng/"
-      data-date="2021-06-02"
-    >
-      <h3 class="search-source-title">拖延症</h3>
-      <p class="search-source-abstract">
-        
-          讲讲我的拖延症。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/thinkbook-16p/"
-      data-date="2021-05-28"
-    >
-      <h3 class="search-source-title">Thinkbook 16p</h3>
-      <p class="search-source-abstract">
-        
-          临近618，关注起电子设备了。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/kai-pian/"
-      data-date="2021-05-25"
-    >
-      <h3 class="search-source-title">开篇</h3>
-      <p class="search-source-abstract">
-        
-          这么多年了，总算有了个记录想法的地方。
-        
-      </p>
-    </article>
-    
-    <article
-      class="search-source-item"
-      data-link="/post/about/"
-      data-date="2021-03-25"
-    >
-      <h3 class="search-source-title">关于</h3>
-      <p class="search-source-abstract">
-        
-          欢迎来到我的小站呀，很高兴遇见你！🤝
-
-🏠关于本站
-本站为个人博客，没啥主题，就是记录生活。
-👨‍💻 博主是谁
-一只咨询🐕，汪汪汪。
-⛹兴趣爱好
-除了上班，对啥都感兴趣。
-        
-      </p>
-    </article>
-    
-  
-</div>
-
-<script src="/scripts/i18n-boot.js"></script>
-<script src="/scripts/main.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js" defer></script>
-
-<!-- KaTeX math rendering removed to match cactus rendering behavior -->
+</footer>
 
 
 
-  
-  <script>
-    (function () {
-      var root = document.getElementById('memo-heatmap-root');
-      var totalEl = document.getElementById('memo-heatmap-total');
-      var feed = document.querySelector('.memo-timeline');
-      var loadMoreBtn = document.getElementById('memo-load-more');
-      var items = Array.prototype.slice.call(document.querySelectorAll('.memo-card[data-created]'));
-      if (!items.length) return;
-
-      function getLanguage() {
-        try { return localStorage.getItem('chirping-gridea-language') || 'zh'; } catch (e) { return 'zh'; }
-      }
-
-      function escapeHtml(text) {
-        return String(text)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function decorateMemoTags() {
-        var contents = document.querySelectorAll('.memo-card-content');
-        var tagPattern = /(^|[\s\u3000(（\[【])(#([\p{L}\p{N}_-]+))/gu;
-
-        contents.forEach(function (content) {
-          var walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
-            acceptNode: function (node) {
-              if (!node.nodeValue || node.nodeValue.indexOf('#') === -1) return NodeFilter.FILTER_REJECT;
-              var parent = node.parentElement;
-              if (!parent) return NodeFilter.FILTER_REJECT;
-              if (/^(A|CODE|PRE|SCRIPT|STYLE|TEXTAREA)$/i.test(parent.tagName)) return NodeFilter.FILTER_REJECT;
-              return NodeFilter.FILTER_ACCEPT;
-            }
-          });
-
-          var textNodes = [];
-          while (walker.nextNode()) {
-            textNodes.push(walker.currentNode);
-          }
-
-          textNodes.forEach(function (node) {
-            tagPattern.lastIndex = 0;
-            if (!tagPattern.test(node.nodeValue)) return;
-            tagPattern.lastIndex = 0;
-
-            var wrapper = document.createElement('span');
-            wrapper.innerHTML = node.nodeValue.replace(tagPattern, function (_, prefix, tagText) {
-              return prefix + '<span class="memo-inline-tag">' + escapeHtml(tagText) + '</span>';
-            });
-            node.parentNode.replaceChild(wrapper, node);
-          });
-        });
-      }
-
-      function setupLoadMore() {
-        if (!feed) return;
-
-        var batchSize = 5;
-        items.sort(function (a, b) {
-          return new Date(b.getAttribute('data-created') || 0).getTime() - new Date(a.getAttribute('data-created') || 0).getTime();
-        });
-        items.forEach(function (item) {
-          feed.appendChild(item);
-        });
-
-        var visibleCount = Math.min(batchSize, items.length);
-        var lang = getLanguage();
-
-        function updateButtonText() {
-          if (!loadMoreBtn) return;
-          var remaining = Math.max(0, items.length - visibleCount);
-          if (remaining <= 0) {
-            loadMoreBtn.hidden = true;
-            return;
-          }
-          loadMoreBtn.hidden = false;
-          // i18n: static label only. The remaining-count hint was removed per
-          // user request — keep it clean: just "更多" / "More".
-          var dict = window.ChirpyI18n && window.ChirpyI18n.messages
-            ? (window.ChirpyI18n.messages[lang] || window.ChirpyI18n.messages.zh)
-            : {};
-          loadMoreBtn.textContent = dict['notes.loadMore'] || (lang === 'en' ? 'More' : '更多');
-        }
-
-        function renderVisibleItems() {
-          items.forEach(function (item, index) {
-            item.hidden = index >= visibleCount;
-          });
-          updateButtonText();
-        }
-
-        renderVisibleItems();
-
-        if (loadMoreBtn) {
-          loadMoreBtn.addEventListener('click', function () {
-            visibleCount = Math.min(items.length, visibleCount + batchSize);
-            renderVisibleItems();
-          });
-        }
-      }
-
-      decorateMemoTags();
-      setupLoadMore();
-
-      if (!root) return;
-
-      var data = {};
-      items.forEach(function (item) {
-        var created = item.getAttribute('data-created');
-        if (!created) return;
-        var key = created.substring(0, 10);
-        data[key] = (data[key] || 0) + 1;
-      });
-
-      var today = new Date();
-      today.setHours(0, 0, 0, 0);
-      var endDay = today.getDay();
-      var totalDays = 52 * 7 + endDay + 1;
-      var start = new Date(today);
-      start.setDate(start.getDate() - totalDays + 1);
-      start.setDate(start.getDate() - start.getDay());
-
-      var weeks = [];
-      var totalWeeks = Math.ceil(totalDays / 7);
-      for (var w = 0; w < totalWeeks; w++) {
-        var week = [];
-        for (var d = 0; d < 7; d++) {
-          var cellDate = new Date(start);
-          cellDate.setDate(cellDate.getDate() + w * 7 + d);
-          var key = cellDate.getFullYear() + '-' + String(cellDate.getMonth() + 1).padStart(2, '0') + '-' + String(cellDate.getDate()).padStart(2, '0');
-          var count = data[key] || 0;
-          var level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4;
-          var future = cellDate > today;
-          week.push({ key: key, count: count, level: future ? 0 : level, future: future, month: cellDate.getMonth() });
-        }
-        weeks.push(week);
-      }
-
-      var monthsZh = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
-      var monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      var daysZh = ['日', '一', '二', '三', '四', '五', '六'];
-      var daysEn = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-      var lang = getLanguage();
-      var monthLabelsText = lang === 'en' ? monthsEn : monthsZh;
-      var dayLabelsText = lang === 'en' ? daysEn : daysZh;
-
-      function buildLabels(weekList) {
-        var labels = [];
-        var lastMonth = -1;
-        for (var i = 0; i < weekList.length; i++) {
-          var first = weekList[i][0];
-          if (first.month !== lastMonth) {
-            labels.push({ index: i, label: monthLabelsText[first.month] });
-            lastMonth = first.month;
-          }
-        }
-        return labels;
-      }
-
-      function renderHeatmap() {
-        var wrap = root.closest('.memo-heatmap-wrap');
-        var isMobile = window.matchMedia('(max-width: 768px)').matches;
-        var minCellSize = isMobile ? 7 : 8;
-        var maxCellSize = isMobile ? 10 : 12;
-        var cellGap = isMobile ? 2 : 3;
-        var rowGap = isMobile ? 4 : cellGap;
-        var dayLabelWidth = isMobile ? 16 : 20;
-        var leadingGap = isMobile ? 6 : 8;
-        var monthTailSpace = isMobile ? 12 : 18;
-        var wrapStyle = wrap ? window.getComputedStyle(wrap) : null;
-        var wrapWidth = (wrap ? wrap.clientWidth : root.clientWidth) || 0;
-        var horizontalPadding = wrapStyle
-          ? (parseFloat(wrapStyle.paddingLeft || '0') + parseFloat(wrapStyle.paddingRight || '0'))
-          : 0;
-        var contentWidth = Math.max(0, wrapWidth - horizontalPadding);
-        var availableWidth = Math.max(0, contentWidth - dayLabelWidth - leadingGap - monthTailSpace);
-        var maxWeeksFit = Math.floor((availableWidth + cellGap) / (minCellSize + cellGap));
-        var visibleWeeks = Math.max(8, Math.min(weeks.length, maxWeeksFit || 8));
-        var cellSize = Math.floor((availableWidth - Math.max(0, visibleWeeks - 1) * cellGap) / Math.max(1, visibleWeeks));
-
-        while (visibleWeeks > 8 && cellSize < minCellSize) {
-          visibleWeeks -= 1;
-          cellSize = Math.floor((availableWidth - Math.max(0, visibleWeeks - 1) * cellGap) / Math.max(1, visibleWeeks));
-        }
-
-        cellSize = Math.max(minCellSize, Math.min(maxCellSize, cellSize));
-
-        var visibleWeekList = weeks.slice(-visibleWeeks);
-        var gridWidth = visibleWeekList.length * cellSize + Math.max(0, visibleWeekList.length - 1) * cellGap;
-        var labels = buildLabels(visibleWeekList);
-        var labelHtml = '<div class="memo-heatmap-months" style="--memo-weeks:' + visibleWeekList.length + '; --memo-cell-size:' + cellSize + 'px; --memo-cell-gap:' + cellGap + 'px; --memo-row-gap:' + rowGap + 'px; --memo-day-width:' + dayLabelWidth + 'px; --memo-grid-width:' + gridWidth + 'px; --memo-tail-space:' + monthTailSpace + 'px;">';
-
-        for (var l = 0; l < labels.length; l++) {
-          labelHtml += '<span class="memo-heatmap-month-label" style="grid-column:' + (labels[l].index + 1) + ';">' + labels[l].label + '</span>';
-        }
-        labelHtml += '</div>';
-
-        var bodyHtml = '<div class="memo-heatmap-body" style="--memo-weeks:' + visibleWeekList.length + '; --memo-cell-size:' + cellSize + 'px; --memo-cell-gap:' + cellGap + 'px; --memo-row-gap:' + rowGap + 'px; --memo-day-width:' + dayLabelWidth + 'px; --memo-grid-width:' + gridWidth + 'px; --memo-tail-space:' + monthTailSpace + 'px;">';
-        bodyHtml += '<div class="memo-heatmap-days">';
-        for (var row = 0; row < 7; row++) {
-          bodyHtml += '<span class="memo-heatmap-day-label">' + dayLabelsText[row] + '</span>';
-        }
-        bodyHtml += '</div>';
-        bodyHtml += '<div class="memo-heatmap-weeks">';
-        for (var c = 0; c < visibleWeekList.length; c++) {
-          for (var rowIndex = 0; rowIndex < 7; rowIndex++) {
-            var cell = visibleWeekList[c][rowIndex];
-            var title = cell.key + ' · ' + cell.count;
-            bodyHtml += '<span class="memo-heatmap-cell' + (cell.future ? ' is-future' : '') + '" data-level="' + cell.level + '" title="' + title + '"></span>';
-          }
-        }
-        bodyHtml += '</div></div>';
-
-        root.innerHTML = '<div class="memo-heatmap-shell">' + labelHtml + bodyHtml + '</div>';
-      }
-
-      renderHeatmap();
-
-      var resizeTimer = null;
-      window.addEventListener('resize', function () {
-        window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(renderHeatmap, 120);
-      });
-
-      if (totalEl) {
-        totalEl.textContent = lang === 'en'
-          ? items.length + ' memos in the past year'
-          : '过去一年共 ' + items.length + ' 条闪念';
-      }
-    })();
-  </script>
-  
-
-<script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: Chirpy-Gridea v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+    <script>console.log("\n%c ✦ Gridea Pro v1.3.0 %c · Theme: amore v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
-</html>
 
+    </html>
